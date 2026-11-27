@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+/* Study-friendly palette: calm teal primary, warm amber accent, slate neutrals. */
+@theme inline {
+  --color-brand-50: #f0fdfa;
+  --color-brand-100: #ccfbf1;
+  --color-brand-200: #99f6e4;
+  --color-brand-500: #14b8a6;
+  --color-brand-600: #0d9488;
+  --color-brand-700: #0f766e;
+  --color-brand-800: #115e59;
+  --color-brand-900: #134e4a;
+  --color-accent-100: #fef3c7;
+  --color-accent-500: #f59e0b;
+  --color-accent-700: #b45309;
+  --font-sans: var(--font-geist-sans), var(--font-deva), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono);
+}
+
+:root {
+  color-scheme: light;
+}
+
+/* Devanagari needs a little more line-height to avoid clipped matras */
+body[data-lang="hi"] {
+  line-height: 1.7;
+}
+body[data-lang="hi"] .prose {
+  line-height: 1.85;
+}
+
+body {
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+/* Visible keyboard focus everywhere */
+:focus-visible {
+  outline: 2px solid var(--color-brand-600);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ───────────── Prose: styles for lesson Markdown ───────────── */
+.prose {
+  line-height: 1.75;
+  font-size: 1rem;
+  color: #1e293b;
+  overflow-wrap: break-word;
+}
+.prose > * + * {
+  margin-top: 0.9em;
+}
+.prose h2 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-top: 1.8em;
+  color: #0f172a;
+}
+.prose h3 {
+  font-size: 1.1rem;
+  font-weight: 650;
+  margin-top: 1.4em;
+  color: #0f172a;
+}
+.prose h2:first-child,
+.prose h3:first-child {
+  margin-top: 0;
+}
+.prose ul {
+  list-style: disc;
+  padding-left: 1.4em;
+}
+.prose ol {
+  list-style: decimal;
+  padding-left: 1.4em;
+}
+.prose li + li {
+  margin-top: 0.35em;
+}
+.prose strong {
+  font-weight: 650;
+  color: #0f172a;
+}
+.prose a {
+  color: var(--color-brand-700);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  background: #f1f5f9;
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}
+.prose blockquote {
+  border-left: 4px solid var(--color-accent-500);
+  background: #fffbeb;
+  padding: 0.6em 1em;
+  border-radius: 0 8px 8px 0;
+  color: #78350f;
+}
+.prose table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+.prose th,
+.prose td {
+  border: 1px solid #e2e8f0;
+  padding: 0.45em 0.7em;
+  text-align: left;
+  vertical-align: top;
+}
+.prose thead th {
+  background: #f1f5f9;
+  font-weight: 600;
+}
+.prose .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25em 0;
+}
+.katex {
+  font-size: 1.08em;
+}
